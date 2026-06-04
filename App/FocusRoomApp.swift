@@ -4,6 +4,7 @@ import SwiftUI
 @main
 struct FocusRoomApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+    @Environment(\.openWindow) private var openWindow
     @State private var store = FocusStore()
 
     var body: some Scene {
@@ -15,6 +16,12 @@ struct FocusRoomApp: App {
         .defaultSize(width: 1160, height: 720)
         .windowResizability(.contentMinSize)
         .commands {
+            CommandGroup(replacing: .appInfo) {
+                Button("About Focus Room") {
+                    openWindow(id: "about")
+                }
+            }
+
             CommandGroup(after: .newItem) {
                 Button("Start Focus") {
                     store.start()
@@ -39,6 +46,13 @@ struct FocusRoomApp: App {
         Settings {
             SettingsView()
         }
+
+        Window("About Focus Room", id: "about") {
+            AboutView()
+                .frame(width: 420)
+                .preferredColorScheme(.dark)
+        }
+        .windowResizability(.contentSize)
     }
 }
 

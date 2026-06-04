@@ -18,7 +18,9 @@ let package = Package(
                 ".codex",
                 ".git",
                 "dist",
-                "script"
+                "Resources",
+                "script",
+                "Tools"
             ],
             sources: [
                 "App",

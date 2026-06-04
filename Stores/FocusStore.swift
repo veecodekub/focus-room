@@ -13,10 +13,7 @@ final class FocusStore {
             ambientSoundService.play(selectedSound)
         }
     }
-    var tasks: [FocusTask] = [
-        FocusTask(title: "Open the working file"),
-        FocusTask(title: "Finish the first small step")
-    ]
+    var tasks: [FocusTask] = []
     var newTaskTitle = ""
     var sessionState: FocusSessionState = .idle
     var lastSummary: FocusSummary?
